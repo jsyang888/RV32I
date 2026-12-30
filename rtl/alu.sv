@@ -21,7 +21,7 @@ module alu (
             4'b0111: Result = $signed(A) >>> B[4:0]; // SRA
             4'b1000: Result = {31'b0, ($signed(A) < $signed(B))}; // SLT
             4'b1001: Result = {31'b0, (A < B)}; // SLTU
-            4'b1010: Result = B;
+            4'b1010: Result = B; // PASSB
             default: Result = '0;
         endcase
     end
