@@ -19,7 +19,9 @@ module alu (
             4'b0101: Result = A << B[4:0];
             4'b0110: Result = A >> B[4:0];
             4'b0111: Result = $signed(A) >>> B[4:0]; // SRA
-
+            4'b1000: Result = {31'b0, ($signed(A) < $signed(B))}; // SLT
+            4'b1001: Result = {31'b0, (A < B)}; // SLTU
+            4'b1010: Result = B;
             default: Result = '0;
         endcase
     end
