@@ -3,18 +3,18 @@ module dmem (
     input logic[31:0] address,
     input logic[31:0] WriteData,
     input logic[3:0] WE,
-    output logic[31:0] Rdata;
+    output logic[31:0] Rdata
 
 );
 
     logic [31:0] mem [0:1023];
 
     // Asynchronous read
-    assign RDATA = mem[address[11:2]];
+    assign Rdata = mem[address[11:2]];
 
     // synchronous write
 
-    always_ff(@posedge clk) begin
+    always_ff @(posedge clk) begin
         if (WE[0])
             mem[address[11:2]][7:0] <= WriteData[7:0]; 
         if (WE[1])
